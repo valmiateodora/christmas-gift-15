@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Time 💖</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #ff5fa2, #1a0011);
+    overflow: hidden;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    text-align: center;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 20px 30px;
+    margin: 15px 0;
+    box-shadow: 0 0 40px rgba(255, 105, 180, 0.5);
+    animation: pulse 3s infinite;
+  }
+
+  .label {
+    font-size: 1.2rem;
+    opacity: 0.8;
+  }
+
+  .time {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-top: 10px;
+    animation: textPop 1s ease-in-out infinite alternate;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: hearts 8s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px pink; }
+    to { text-shadow: 0 0 30px hotpink; }
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  @keyframes textPop {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+  }
+
+  @keyframes hearts {
+    0% {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+    10% { opacity: 1; }
+    100% {
+      transform: translateY(-110vh) translateX(40px);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Our Timeline 💕</h1>
+
+  <div class="card">
+    <div class="label">Together for</div>
+    <div class="time" id="together"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Talking for</div>
+    <div class="time" id="talking"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Until we meet</div>
+    <div class="time" id="meet"></div>
+  </div>
+</div>
+
+<script>
+  const togetherSince = new Date("2025-10-11");
+  const talkingSince = new Date("2025-07-05");
+  const firstMeet = new Date("2027-05-25");
+
+  function format(ms) {
+    const s = Math.floor(ms / 1000);
+    const m = Math.floor(s / 60);
+    const h = Math.floor(m / 60);
+    const d = Math.floor(h / 24);
+    return `${d}d ${h%24}h ${m%60}m ${s%60}s`;
+  }
+
+  function update() {
+    const now = new Date();
+    together.textContent = format(now - togetherSince);
+    talking.textContent = format(now - talkingSince);
+    const diff = firstMeet - now;
+    meet.textContent = diff > 0 ? format(diff) : "Already happened ❤️";
+  }
+
+  setInterval(update, 1000);
+  update();
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = 15 + Math.random() * 25 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }, 300);
+</script>
+
+</body>
+</html>

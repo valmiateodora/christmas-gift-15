@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Christmas Letter ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+  body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #2a0000, #000);
+  overflow-y: auto;  
+  font-family: 'Poppins', sans-serif;
+  color: white;
+}
+/* Snow */
+.snow {
+  position: fixed;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+/* Letter Card */
+.card {
+  position: relative;
+  width: 90%;
+  max-width: 600px;
+  margin: 60px auto;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Title */
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  text-align: center;
+  color: #ffdddd;
+  text-shadow: 0 0 10px red;
+  margin-bottom: 20px;
+}
+/* Typewriter text */
+.letter {
+  font-size: 18px;
+  line-height: 1.8;
+  white-space: pre-line;
+  border-right: 2px solid white;
+  animation: blink 1s infinite;
+
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  color: pink;
+  font-size: 20px;
+  animation: rise 6s linear infinite;
+}
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Merry Christmas ❤️</h1>
+  <div class="letter" id="text"></div>
+  <div class="footer">
+    Forever yours ✨<br>
+	<form>
+ <input type="button" value="❤️" onclick="history.back()">
+</form>
+  </div>
+</div>
+
+<script>
+/* Typewriter Text */
+const message = `
+My love,
+	This Christmas I am so grateful to have found you. This day is about love, warmth and people who feel like home. And for me you are the only person who makes me feel all of those.
+	Having you in my life makes me realize that the best gifts aren't wrapped, they are felt (though I wouldn't mind seeing you wrapped in a cute paper with a pink bow under the tree). You are the best gift, better than anything I wished for. My dream girl. My safe place and the one I want to spend every Christmas with from now on. 
+	I wish I could hold your hands, steal kisses and give you a real gift while you teach me how to truly enjoy and love holidays. Instead, I carry you with me in every wish, in every hope and in every dream of the days we'll finally spend time together.
+	Thank you for loving me, for being my comfort from afar, for your patience and for not giving up on me. You are my favorite person, my favorite part of the day, no matter the timezone. 
+	Until we're together and I can tell you all this while looking in your eyes, I want you to know that you are always loved, deeply missed and held close in my heart.
+I love you so much, Amalia mwah
+`;
+
+let i = 0;
+const speed = 40;
+const target = document.getElementById("text");
+
+function typeWriter() {
+  if (i < message.length) {
+    target.textContent += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  }
+}
+typeWriter();
+
+/* Snow Generator */
+for (let i = 0; i < 80; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = 5 + Math.random() * 5 + "s";
+  snow.style.opacity = Math.random();
+  document.body.appendChild(snow);
+}
+
+/* Floating Hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}, 800);
+
+</script>
+
+</body>
+</html>

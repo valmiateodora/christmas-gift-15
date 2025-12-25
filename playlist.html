@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playlist 🎶</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #145a32, #b3001b);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      color: #fff;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    p.subtitle {
+      opacity: 0.9;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .playlist {
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .song {
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s;
+    }
+
+    .song:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .song-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .song-title {
+      font-weight: bold;
+    }
+
+    .song-note {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Playlist 🎄🎶</h1>
+  <p class="subtitle">
+    Songs that feel like you, like us, like winter nights together
+  </p>
+
+  <div class="playlist">
+
+    <div class="song">
+      <div class="song-info">
+        <span class="song-title">Last Christmas</span>
+        <span class="song-note">Because I’d give you my heart every year</span>
+      </div>
+    </div>
+
+	<div class="song">
+      <div class="song-info">
+        <span class="song-title">Iris</span>
+        <span class="song-note">I’d risk it all, just to love you.</span>
+      </div>
+    </div>
+	 <div class="song">
+      <div class="song-info">
+        <span class="song-title">All I want for christmas is you</span>
+        <span class="song-note">Well ofc</span>
+      </div>
+    </div>
+	
+    <div class="song">
+      <div class="song-info">
+        <span class="song-title">Chasing cars</span>
+        <span class="song-note">Loving you feels like stopping time and choosing each other over anything else.</span>
+      </div>
+    </div>
+	
+	<div class="song">
+      <div class="song-info">
+        <span class="song-title">There’s a light that never goes out</span>
+        <span class="song-note">Even the most dramativ lyrics still feel true when they’re about you.</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

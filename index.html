@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas My Love 🎄❤️</title>
+
+<style>
+:root {
+  --red: #b11226;
+  --green: #1f7a4a;
+  --cream: #fff6e5;
+  --gold: #f5c97a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Georgia", serif;
+  background: linear-gradient(160deg, var(--green), #123);
+  color: var(--cream);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ❄️ Snow animation */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 40%, white, transparent),
+    radial-gradient(2px 2px at 50% 80%, white, transparent),
+    radial-gradient(1px 1px at 90% 10%, white, transparent);
+  animation: snow 10s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes snow {
+  0% { transform: translateY(-100px); }
+  100% { transform: translateY(100vh); }
+}
+
+/* 🎄 Card */
+.card {
+  background: rgba(0,0,0,0.35);
+  border-radius: 24px;
+  padding: 40px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(0,0,0,0.6);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+h1 {
+  font-size: 2.2em;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 1em;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+/* 🎁 Menu buttons */
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.menu a {
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--red), #7a0f1a);
+  color: var(--cream);
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.menu a:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 18px rgba(245,201,122,0.6);
+}
+.surprise {
+  grid-column: span 2;
+  background: linear-gradient(135deg, var(--gold), #e7a93c);
+  color: #3a1f00;
+  animation: glow 2s infinite alternate;
+}
+
+}
+@keyframes glow {
+  from { box-shadow: 0 0 10px rgba(245,201,122,0.6); }
+  to   { box-shadow: 0 0 30px rgba(245,201,122,1); }
+}
+/* Footer note */
+.footer {
+  margin-top: 30px;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1> Merry Christmas, My Love 🎄</h1>
+  <p class="subtitle">
+  </p>
+
+  <div class="menu">
+    <a href="loveletter.html">💌 Letter</a>
+	<a href="timer.html">⏳ Timeline</a>
+    <a href="voice.html">🎙️ Voice</a>
+	<a href="notes.html">📝 Notes</a>
+	<a href="list.html">Bucket list</a>
+	<a href="reminder.html">Reminder</a>
+  </div>
+
+  <div class="footer">
+    Made with love, just for you.<br>
+	MWAAHHH ❤️
+  </div>
+</div>
+
+</body>
+</html>
